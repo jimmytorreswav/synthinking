@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - name: macOS
-            os: macos-14
+            os: macos-latest
             config: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
             targets: Synthinking_VST3 Synthinking_AU Synthinking_Standalone SynthinkingRender
           - name: Windows
@@ -29,7 +29,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Linux dependencies
         if: runner.os == 'Linux'
@@ -63,7 +63,7 @@ jobs:
           if [ -d build/Synthinking_artefacts/Release/AU ]; then cp -R build/Synthinking_artefacts/Release/AU/Synthinking.component dist/; fi
           cp -R build/Synthinking_artefacts/Release/Standalone/* dist/ || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: Synthinking-${{ matrix.name }}
           path: dist
