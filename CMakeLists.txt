@@ -51,7 +51,7 @@ juce_add_plugin(Synthinking
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     MICROPHONE_PERMISSION_ENABLED TRUE
     MICROPHONE_PERMISSION_TEXT "Synthinking necesita el micrófono/entrada de audio para convertir tu instrumento en synth."
-    VST3_CATEGORIES Fx Instrument Synth
+    VST3_CATEGORIES Fx
     AU_MAIN_TYPE kAudioUnitType_Effect
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
