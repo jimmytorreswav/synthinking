@@ -11,3 +11,8 @@ SYNTHINKING - Instalación en macOS
    Reinicia el DAW e inserta Synthinking como EFECTO en una pista de audio.
 
 3) Asistente IA: pulsa KEY en el panel de chat y pega tu API key de console.anthropic.com.
+
+SI MACOS DICE QUE "ESTÁ DAÑADO" O "NO SE PUEDE ABRIR" (versión sin notarizar, uso personal):
+   Abre Terminal y ejecuta (ajusta la ruta a donde estén los archivos):
+   xattr -dr com.apple.quarantine ~/Downloads/Synthinking-macOS
+   Después copia los archivos como se indica arriba.

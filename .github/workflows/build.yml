@@ -65,6 +65,15 @@ jobs:
           if [ -d build/Synthinking_artefacts/Release/AU ]; then cp -R build/Synthinking_artefacts/Release/AU/Synthinking.component dist/; fi
           cp -R build/Synthinking_artefacts/Release/Standalone/* dist/ || true
 
+      # Sin certificado: firma ad-hoc (gratis) para uso personal en tu propio Mac
+      - name: Ad-hoc sign (macOS, uso personal)
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT != 'true'
+        shell: bash
+        run: |
+          for b in dist/*.vst3 dist/*.component; do [ -e "$b" ] && codesign --force --deep --sign - "$b"; done
+          for b in dist/*.app; do [ -e "$b" ] && codesign --force --deep --sign - --entitlements scripts/Standalone.entitlements "$b"; done
+          cp scripts/INSTALL-macOS.txt "dist/LEEME - Instalar.txt"
+
       # Firma + notarización (solo macOS y solo si los secrets de Apple están configurados)
       - name: Sign & notarize (macOS)
         if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'true'
