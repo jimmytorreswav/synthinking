@@ -1,0 +1,7 @@
+build/
+build-*/
+render-out/
+.DS_Store
+*.user
+.vs/
+.idea/

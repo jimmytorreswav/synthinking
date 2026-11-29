@@ -1,0 +1,69 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-14
+            config: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+            targets: Synthinking_VST3 Synthinking_AU Synthinking_Standalone SynthinkingRender
+          - name: Windows
+            os: windows-latest
+            config: ""
+            targets: Synthinking_VST3 Synthinking_Standalone SynthinkingRender
+          - name: Linux
+            os: ubuntu-24.04
+            config: ""
+            targets: Synthinking_VST3 Synthinking_Standalone SynthinkingRender
+
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxext-dev libfreetype-dev libfontconfig1-dev libcurl4-openssl-dev ninja-build
+
+      - name: Configure
+        shell: bash
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.config }}
+
+      - name: Build
+        shell: bash
+        run: |
+          for t in ${{ matrix.targets }}; do
+            cmake --build build --config Release --parallel 4 --target $t
+          done
+
+      - name: Tests (render + 1000 presets)
+        shell: bash
+        run: |
+          exe=$(find build -type f \( -name SynthinkingRender -o -name SynthinkingRender.exe \) | head -1)
+          "$exe" render-out
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -R build/Synthinking_artefacts/Release/VST3/Synthinking.vst3 dist/
+          if [ -d build/Synthinking_artefacts/Release/AU ]; then cp -R build/Synthinking_artefacts/Release/AU/Synthinking.component dist/; fi
+          cp -R build/Synthinking_artefacts/Release/Standalone/* dist/ || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Synthinking-${{ matrix.name }}
+          path: dist
