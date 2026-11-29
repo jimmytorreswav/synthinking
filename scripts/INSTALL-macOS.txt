@@ -1,0 +1,13 @@
+SYNTHINKING - Instalación en macOS
+
+1) App para tocar en directo:
+   Arrastra "Synthinking.app" a la carpeta Aplicaciones y ábrela.
+   Elige tu interfaz de audio en Options > Audio/MIDI Settings.
+
+2) Plugin para tu DAW:
+   - Synthinking.vst3       ->  ~/Library/Audio/Plug-Ins/VST3/
+   - Synthinking.component  ->  ~/Library/Audio/Plug-Ins/Components/   (Logic, GarageBand)
+   (En Finder: menú Ir > Ir a la carpeta... y pega la ruta.)
+   Reinicia el DAW e inserta Synthinking como EFECTO en una pista de audio.
+
+3) Asistente IA: pulsa KEY en el panel de chat y pega tu API key de console.anthropic.com.
